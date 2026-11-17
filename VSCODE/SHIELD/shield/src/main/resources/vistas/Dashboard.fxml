@@ -17,7 +17,7 @@
             <Button text="Inicio" onAction="#onInicio" maxWidth="Infinity" styleClass="menu-boton"/>
             <Button fx:id="btnUsuarios" text="Usuarios" onAction="#onUsuarios" maxWidth="Infinity" styleClass="menu-boton"/>
             <Button fx:id="btnActivos" text="Activos" onAction="#onActivos" maxWidth="Infinity" styleClass="menu-boton"/>
-            <Button text="Incidencias" onAction="#onMenu" maxWidth="Infinity" styleClass="menu-boton"/>
+            <Button text="Incidencias" onAction="#onIncidencias" maxWidth="Infinity" styleClass="menu-boton"/>
             <Button fx:id="btnAlertas" text="Alertas" onAction="#onMenu" maxWidth="Infinity" styleClass="menu-boton"/>
             <Button fx:id="btnAuditoria" text="Auditoría" onAction="#onMenu" maxWidth="Infinity" styleClass="menu-boton"/>
             <Region VBox.vgrow="ALWAYS"/>

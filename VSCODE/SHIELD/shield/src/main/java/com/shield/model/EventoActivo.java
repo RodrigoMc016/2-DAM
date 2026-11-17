@@ -15,8 +15,19 @@ public class EventoActivo {
         this.usuario = usuario;
     }
 
-    public LocalDateTime getFecha() { return fecha; }
-    public String getEvento() { return evento; }
-    public String getDetalle() { return detalle; }
-    public String getUsuario() { return usuario; }
+    public LocalDateTime getFecha() {
+        return fecha;
+    }
+
+    public String getEvento() {
+        return evento;
+    }
+
+    public String getDetalle() {
+        return detalle;
+    }
+
+    public String getUsuario() {
+        return usuario;
+    }
 }

@@ -18,9 +18,16 @@ import java.util.Optional;
 
 public class ActivoRepository {
 
+    // Incluye quién tiene el activo ahora (la asignación sin fecha de retirada)
+    private static final String SELECT_BASE =
+            "SELECT a.*, CONCAT(u.nombre, ' (', u.username, ')') AS asignado_a "
+            + "FROM activos a "
+            + "LEFT JOIN asignaciones s ON s.activo_id = a.id AND s.fecha_retirada IS NULL "
+            + "LEFT JOIN usuarios u ON u.id = s.usuario_id ";
+
     public List<Activo> listar() throws SQLException {
         List<Activo> lista = new ArrayList<>();
-        String sql = "SELECT * FROM activos ORDER BY codigo";
+        String sql = SELECT_BASE + "ORDER BY a.codigo";
         try (Connection c = DBConnection.getConnection();
              PreparedStatement ps = c.prepareStatement(sql);
              ResultSet rs = ps.executeQuery()) {
@@ -32,7 +39,7 @@ public class ActivoRepository {
     }
 
     public Optional<Activo> buscarPorId(int id) throws SQLException {
-        String sql = "SELECT * FROM activos WHERE id = ?";
+        String sql = SELECT_BASE + "WHERE a.id = ?";
         try (Connection c = DBConnection.getConnection();
              PreparedStatement ps = c.prepareStatement(sql)) {
             ps.setInt(1, id);
@@ -186,6 +193,7 @@ public class ActivoRepository {
         a.setEstado(EstadoActivo.valueOf(rs.getString("estado")));
         Timestamp ts = rs.getTimestamp("fecha_alta");
         a.setFechaAlta(ts == null ? null : ts.toLocalDateTime());
+        a.setAsignadoA(rs.getString("asignado_a"));
         return a;
     }
 }

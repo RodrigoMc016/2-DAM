@@ -72,6 +72,14 @@ public class DashboardController {
     }
 
     @FXML
+    private void onIncidencias() {
+        if (!SesionActual.haySesion()) {
+            return;
+        }
+        cargarSeccion("Incidencias.fxml");
+    }
+
+    @FXML
     private void onMenu(ActionEvent event) {
         Button b = (Button) event.getSource();
         contenido.getChildren().setAll(inicio);
@@ -87,9 +95,9 @@ public class DashboardController {
 
     private void cargarSeccion(String fxml) {
         try {
-            URL url = getClass().getResource("/fxml/" + fxml);
+            URL url = getClass().getResource("/vistas/" + fxml);
             if (url == null) {
-                throw new IOException("No se encuentra /fxml/" + fxml);
+                throw new IOException("No se encuentra /vistas/" + fxml);
             }
             Parent vista = FXMLLoader.load(url);
             contenido.getChildren().setAll(vista);
