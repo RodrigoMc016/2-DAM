@@ -8,7 +8,9 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Timestamp;
 import java.sql.Types;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -80,9 +82,10 @@ public class ChatRepository {
      * Usuarios activos con los que se puede hablar, con sus mensajes sin leer.
      * Primero los que tienen conversación más reciente.
      */
-    public List<Conversacion> contactos(int yo) throws SQLException {
+    public List<Conversacion> contactos(int yo, int segundosEnLinea) throws SQLException {
         String sql = "SELECT * FROM ("
-                + " SELECT u.id, u.nombre, u.rol,"
+                + " SELECT u.id, u.nombre, u.rol, u.ultima_conexion,"
+                + "  (u.conectado = 1 AND u.ultima_conexion > NOW() - INTERVAL ? SECOND) AS en_linea,"
                 + "  (SELECT COUNT(*) FROM chat_mensajes m WHERE m.emisor_id = u.id AND m.receptor_id = ? AND m.leido = 0) AS no_leidos,"
                 + "  (SELECT MAX(m.id) FROM chat_mensajes m WHERE (m.emisor_id = u.id AND m.receptor_id = ?)"
                 + "     OR (m.emisor_id = ? AND m.receptor_id = u.id)) AS ultimo"
@@ -91,14 +94,19 @@ public class ChatRepository {
         List<Conversacion> lista = new ArrayList<>();
         try (Connection c = DBConnection.getConnection();
              PreparedStatement ps = c.prepareStatement(sql)) {
-            ps.setInt(1, yo);
+            ps.setInt(1, segundosEnLinea);
             ps.setInt(2, yo);
             ps.setInt(3, yo);
             ps.setInt(4, yo);
+            ps.setInt(5, yo);
             try (ResultSet rs = ps.executeQuery()) {
                 while (rs.next()) {
+                    boolean enLinea = rs.getBoolean("en_linea");
+                    Timestamp ultima = rs.getTimestamp("ultima_conexion");
+                    // Si está en línea no hace falta la hora (y así la lista no cambia en cada latido)
+                    LocalDateTime ultimaConexion = (enLinea || ultima == null) ? null : ultima.toLocalDateTime();
                     lista.add(new Conversacion(rs.getInt("id"), rs.getString("nombre"),
-                            rs.getString("rol"), rs.getInt("no_leidos")));
+                            rs.getString("rol"), rs.getInt("no_leidos"), enLinea, ultimaConexion));
                 }
             }
         }

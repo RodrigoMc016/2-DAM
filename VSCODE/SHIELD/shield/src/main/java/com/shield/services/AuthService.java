@@ -58,4 +58,13 @@ public class AuthService {
             throw new AuthException("Error de conexión con la base de datos");
         }
     }
+
+    /** Cierra la sesión actual y lo deja registrado en la auditoría. */
+    public void cerrarSesion() {
+        Usuario u = SesionActual.getUsuario();
+        if (u != null) {
+            auditoria.registrar(u.getId(), u.getUsername(), "LOGOUT", null);
+        }
+        SesionActual.cerrar();
+    }
 }

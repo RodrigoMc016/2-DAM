@@ -7,6 +7,8 @@ import com.shield.model.Usuario;
 import com.shield.repository.EstadisticasRepository.Resumen;
 import com.shield.security.SesionActual;
 import com.shield.services.AlertaService;
+import com.shield.services.AuthService;
+import com.shield.services.PresenciaService;
 import com.shield.services.ChatService;
 import com.shield.services.EstadisticasService;
 import com.shield.services.IncidenciaService;
@@ -87,6 +89,8 @@ public class DashboardController {
     private final AlertaService alertas = new AlertaService();
     private final IncidenciaService incidencias = new IncidenciaService();
     private final ChatService chat = new ChatService();
+    private final PresenciaService presencia = new PresenciaService();
+    private final AuthService auth = new AuthService();
 
     private Timeline avisosChat;
     private boolean comprobandoChat;
@@ -200,7 +204,8 @@ public class DashboardController {
             avisosChat.stop();
         }
         contenido.getChildren().clear(); // detiene también el refresco del chat si estaba abierto
-        SesionActual.cerrar();
+        presencia.desconectar();         // deja de aparecer "En línea" al momento
+        auth.cerrarSesion();             // registra LOGOUT en auditoría y borra la sesión
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
         Navegador.ir(stage, "Login.fxml", "Shield - Iniciar sesión", 900, 600);
     }
@@ -317,7 +322,15 @@ public class DashboardController {
             return;
         }
         comprobandoChat = true;
-        Segundoplano.ejecutar(chat::totalNoLeidos, n -> {
+        Segundoplano.ejecutar(() -> {
+            // "Sigo conectado": mantiene el estado En línea mientras la app está abierta
+            try {
+                presencia.latido();
+            } catch (ServiceException e) {
+                // sin presencia el chat sigue funcionando; el error ya sale por consola
+            }
+            return chat.totalNoLeidos();
+        }, n -> {
             comprobandoChat = false;
             lblChatBadge.setText(n > 99 ? "99+" : String.valueOf(n));
             mostrar(lblChatBadge, n > 0);

@@ -30,10 +30,14 @@ public class ChatService {
     public List<Conversacion> conversaciones() throws ServiceException {
         Usuario yo = exigirSesion();
         try {
+            List<Conversacion> contactos = repo.contactos(yo.getId(), PresenciaService.SEGUNDOS_EN_LINEA);
+            // Personas en línea = los contactos conectados + yo
+            long enLinea = 1 + contactos.stream().filter(Conversacion::enLinea).count();
+
             List<Conversacion> lista = new ArrayList<>();
-            lista.add(new Conversacion(null, "General", "Canal de todo el equipo",
-                    repo.noLeidosGeneral(yo.getId())));
-            lista.addAll(repo.contactos(yo.getId()));
+            lista.add(new Conversacion(null, "General", enLinea + " en línea",
+                    repo.noLeidosGeneral(yo.getId()), true, null));
+            lista.addAll(contactos);
             return lista;
         } catch (SQLException e) {
             throw errorBd(e);
@@ -110,6 +114,6 @@ public class ChatService {
     private ServiceException errorBd(SQLException e) {
         // Solo el mensaje: el chat consulta cada pocos segundos y no queremos llenar la consola
         System.err.println("Chat - error de base de datos: " + e.getMessage());
-        return new ServiceException("No se pudo conectar con el chat. ¿Has ejecutado database/chat.sql?");
+        return new ServiceException("No se pudo conectar con el chat. ¿Has ejecutado database/chat.sql y database/presencia.sql?");
     }
 }

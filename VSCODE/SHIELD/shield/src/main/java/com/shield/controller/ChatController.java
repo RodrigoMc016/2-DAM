@@ -25,6 +25,7 @@ import javafx.scene.control.TextFormatter;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
+import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.util.Duration;
 
@@ -50,6 +51,7 @@ public class ChatController {
     @FXML private Label lblAvatarChat;
     @FXML private Label lblNombreChat;
     @FXML private Label lblDetalleChat;
+    @FXML private Label lblConexion;
     @FXML private ScrollPane scrollMensajes;
     @FXML private VBox cajaMensajes;
     @FXML private TextField txtMensaje;
@@ -155,6 +157,7 @@ public class ChatController {
 
         lblNombreChat.setText(c.nombre());
         lblDetalleChat.setText(c.esGeneral() ? "Canal de todo el equipo" : Celdas.texto(c.detalle()));
+        actualizarConexion(c);
         lblAvatarChat.setText(c.esGeneral() ? "#" : Celdas.iniciales(c.nombre()));
         lblAvatarChat.getStyleClass().setAll("label", "avatar",
                 c.esGeneral() ? "avatar-general" : Celdas.claseAvatar(c.usuarioId()));
@@ -289,6 +292,44 @@ public class ChatController {
         conversaciones.setAll(nueva);
         reseleccionarActual();
         actualizandoLista = false;
+
+        // El estado de la conversación abierta puede haber cambiado (se ha conectado / desconectado)
+        for (Conversacion c : nueva) {
+            if (esLaActual(c)) {
+                actualizarConexion(c);
+                break;
+            }
+        }
+    }
+
+    /** Texto de la cabecera: "● En línea", "Desconectado · última vez hoy a las 09:41"... */
+    private void actualizarConexion(Conversacion c) {
+        lblConexion.getStyleClass().removeAll("estado-en-linea", "estado-desconectado");
+        if (c.esGeneral()) {
+            lblConexion.setText("● " + c.detalle());
+            lblConexion.getStyleClass().add("estado-en-linea");
+        } else if (c.enLinea()) {
+            lblConexion.setText("● En línea");
+            lblConexion.getStyleClass().add("estado-en-linea");
+        } else {
+            lblConexion.setText(c.ultimaConexion() == null
+                    ? "Desconectado"
+                    : "Desconectado · última vez " + cuando(c.ultimaConexion()));
+            lblConexion.getStyleClass().add("estado-desconectado");
+        }
+    }
+
+    private String cuando(java.time.LocalDateTime fecha) {
+        LocalDate dia = fecha.toLocalDate();
+        LocalDate hoy = LocalDate.now();
+        String hora = fecha.format(HORA);
+        if (dia.equals(hoy)) {
+            return "hoy a las " + hora;
+        }
+        if (dia.equals(hoy.minusDays(1))) {
+            return "ayer a las " + hora;
+        }
+        return "el " + dia.format(DIA) + " a las " + hora;
     }
 
     /** Vuelve a marcar en la lista la conversación abierta (si está visible). */
@@ -315,11 +356,22 @@ public class ChatController {
                 setGraphic(null);
                 return;
             }
-            Label avatar = c.esGeneral() ? Celdas.avatarGeneral() : Celdas.avatar(c.usuarioId(), c.nombre(), false);
+            // Avatar con un punto verde abajo a la derecha si la persona está en línea
+            StackPane avatar = new StackPane(c.esGeneral()
+                    ? Celdas.avatarGeneral()
+                    : Celdas.avatar(c.usuarioId(), c.nombre(), false));
+            avatar.setAlignment(Pos.BOTTOM_RIGHT);
+            if (!c.esGeneral() && c.enLinea()) {
+                Region punto = new Region();
+                punto.getStyleClass().add("punto-en-linea");
+                avatar.getChildren().add(punto);
+            }
 
             Label nombre = new Label(c.nombre());
             nombre.getStyleClass().add("conv-nombre");
-            Label detalle = new Label(c.esGeneral() ? "Canal de todo el equipo" : Celdas.texto(c.detalle()));
+            Label detalle = new Label(c.esGeneral()
+                    ? "Todo el equipo · " + c.detalle()
+                    : Celdas.texto(c.detalle()) + (c.enLinea() ? " · En línea" : ""));
             detalle.getStyleClass().add("conv-detalle");
             VBox textos = new VBox(1, nombre, detalle);
 

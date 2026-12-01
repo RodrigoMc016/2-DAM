@@ -34,7 +34,7 @@
                 <Label fx:id="lblDetalleChat" styleClass="subtitulo"/>
             </VBox>
             <Region HBox.hgrow="ALWAYS"/>
-            <Label text="● En directo" styleClass="chat-directo"/>
+            <Label fx:id="lblConexion" styleClass="estado-conexion"/>
         </HBox>
 
         <ScrollPane fx:id="scrollMensajes" fitToWidth="true" hbarPolicy="NEVER"

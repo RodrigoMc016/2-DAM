@@ -132,3 +132,8 @@ CREATE TABLE IF NOT EXISTS chat_lectura_general (
   ultimo_id INT NOT NULL DEFAULT 0,
   FOREIGN KEY (usuario_id) REFERENCES usuarios(id)
 );
+
+-- 12. Estado "En línea" del chat
+ALTER TABLE usuarios
+  ADD COLUMN conectado BOOLEAN NOT NULL DEFAULT FALSE,
+  ADD COLUMN ultima_conexion TIMESTAMP NULL;
