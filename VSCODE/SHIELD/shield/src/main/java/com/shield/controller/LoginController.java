@@ -25,7 +25,7 @@ public class LoginController {
         try {
             authService.login(txtUsuario.getText(), txtPassword.getText());
             Stage stage = (Stage) btnLogin.getScene().getWindow();
-            Navegador.ir(stage, "Dashboard.fxml", "Shield - Panel", 1100, 700);
+            Navegador.ir(stage, "Dashboard.fxml", "Shield - Panel", 1240, 760);
         } catch (AuthException e) {
             mostrarError(e.getMessage());
             txtPassword.clear();

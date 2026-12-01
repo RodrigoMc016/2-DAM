@@ -1,5 +1,6 @@
 package com.shield.controller;
 
+import com.shield.utils.Celdas;
 import com.shield.model.Rol;
 import com.shield.model.Usuario;
 import com.shield.services.ServiceException;
@@ -47,8 +48,10 @@ public class UsuariosController {
         colEmail.setCellValueFactory(d -> new SimpleStringProperty(
                 d.getValue().getEmail() == null ? "" : d.getValue().getEmail()));
         colRol.setCellValueFactory(d -> new SimpleStringProperty(d.getValue().getRol().toString()));
+        colRol.setCellFactory(Celdas.comoEtiqueta());
         colEstado.setCellValueFactory(d -> new SimpleStringProperty(
                 d.getValue().isActivo() ? "Activo" : "Inactivo"));
+        colEstado.setCellFactory(Celdas.comoEtiqueta());
 
         btnEditar.disableProperty().bind(tabla.getSelectionModel().selectedItemProperty().isNull());
         btnEstado.disableProperty().bind(tabla.getSelectionModel().selectedItemProperty().isNull());

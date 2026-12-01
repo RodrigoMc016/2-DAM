@@ -13,7 +13,7 @@
     <HBox alignment="CENTER_LEFT" spacing="10">
         <Label text="Incidencias" styleClass="titulo-seccion"/>
         <Region HBox.hgrow="ALWAYS"/>
-        <CheckBox fx:id="chkAbiertas" text="Solo abiertas" style="-fx-text-fill: #e2e8f0;"/>
+        <CheckBox fx:id="chkAbiertas" text="Solo abiertas"/>
         <TextField fx:id="txtBuscar" promptText="Buscar..." prefWidth="220"/>
         <Button text="Nueva incidencia" onAction="#onNueva" styleClass="boton-principal"/>
     </HBox>

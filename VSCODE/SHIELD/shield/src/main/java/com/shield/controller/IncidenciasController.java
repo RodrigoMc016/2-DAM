@@ -1,5 +1,6 @@
 package com.shield.controller;
 
+import com.shield.utils.Celdas;
 import com.shield.model.Activo;
 import com.shield.model.EstadoIncidencia;
 import com.shield.model.Incidencia;
@@ -94,8 +95,11 @@ public class IncidenciasController {
         colId.setCellValueFactory(d -> new SimpleIntegerProperty(d.getValue().getId()));
         colTitulo.setCellValueFactory(d -> new SimpleStringProperty(d.getValue().getTitulo()));
         colTipo.setCellValueFactory(d -> new SimpleStringProperty(d.getValue().getTipo().toString()));
+        colTipo.setCellFactory(Celdas.comoEtiqueta());
         colPrioridad.setCellValueFactory(d -> new SimpleStringProperty(d.getValue().getPrioridad().toString()));
+        colPrioridad.setCellFactory(Celdas.comoEtiqueta());
         colEstado.setCellValueFactory(d -> new SimpleStringProperty(d.getValue().getEstado().toString()));
+        colEstado.setCellFactory(Celdas.comoEtiqueta());
         colCreador.setCellValueFactory(d -> new SimpleStringProperty(d.getValue().getCreador()));
         colTecnico.setCellValueFactory(d -> new SimpleStringProperty(vacio(d.getValue().getTecnico())));
         colActivo.setCellValueFactory(d -> new SimpleStringProperty(vacio(d.getValue().getActivoCodigo())));

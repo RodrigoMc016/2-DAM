@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.SVGPath?>
+
+<HBox fx:id="raiz" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.shield.controller.ChatController" spacing="16">
+    <padding>
+        <Insets top="24" right="24" bottom="24" left="24"/>
+    </padding>
+
+    <!-- Lista de conversaciones -->
+    <VBox styleClass="chat-lista" prefWidth="290" minWidth="250" spacing="10">
+        <padding>
+            <Insets top="16" right="12" bottom="12" left="12"/>
+        </padding>
+        <Label text="Conversaciones" styleClass="panel-titulo">
+            <padding>
+                <Insets left="4"/>
+            </padding>
+        </Label>
+        <TextField fx:id="txtFiltro" promptText="Buscar persona..."/>
+        <ListView fx:id="listaConversaciones" VBox.vgrow="ALWAYS"/>
+    </VBox>
+
+    <!-- Conversación abierta -->
+    <VBox styleClass="chat-panel" HBox.hgrow="ALWAYS">
+        <HBox styleClass="chat-cabecera" alignment="CENTER_LEFT" spacing="12">
+            <Label fx:id="lblAvatarChat" text="#" styleClass="avatar,avatar-general"/>
+            <VBox spacing="2">
+                <Label fx:id="lblNombreChat" text="Chat" styleClass="panel-titulo"/>
+                <Label fx:id="lblDetalleChat" styleClass="subtitulo"/>
+            </VBox>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label text="● En directo" styleClass="chat-directo"/>
+        </HBox>
+
+        <ScrollPane fx:id="scrollMensajes" fitToWidth="true" hbarPolicy="NEVER"
+                    VBox.vgrow="ALWAYS" styleClass="chat-scroll">
+            <VBox fx:id="cajaMensajes" spacing="10">
+                <padding>
+                    <Insets top="18" right="18" bottom="18" left="18"/>
+                </padding>
+            </VBox>
+        </ScrollPane>
+
+        <Label fx:id="lblEstado" styleClass="error" wrapText="true" visible="false" managed="false">
+            <padding>
+                <Insets top="8" right="14" left="14"/>
+            </padding>
+        </Label>
+
+        <HBox styleClass="chat-entrada" alignment="CENTER" spacing="10">
+            <TextField fx:id="txtMensaje" HBox.hgrow="ALWAYS" promptText="Escribe un mensaje..."
+                       onAction="#onEnviar"/>
+            <Button fx:id="btnEnviar" onAction="#onEnviar" styleClass="boton-enviar">
+                <graphic>
+                    <SVGPath content="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" styleClass="icono-enviar"
+                             scaleX="0.8" scaleY="0.8"/>
+                </graphic>
+            </Button>
+        </HBox>
+    </VBox>
+</HBox>

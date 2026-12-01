@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.shield.controller.AuditoriaController" spacing="14">
+    <padding>
+        <Insets top="24" right="24" bottom="24" left="24"/>
+    </padding>
+
+    <HBox alignment="CENTER_LEFT" spacing="10">
+        <Label text="Auditoría" styleClass="titulo-seccion"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <ComboBox fx:id="cbAccion" prefWidth="210" onAction="#onBuscar"/>
+        <TextField fx:id="txtBuscar" promptText="Usuario o detalle..." prefWidth="220" onAction="#onBuscar"/>
+        <Button text="Buscar" onAction="#onBuscar" styleClass="boton-principal"/>
+        <Button text="Limpiar" onAction="#onLimpiar" styleClass="boton-secundario"/>
+    </HBox>
+
+    <TableView fx:id="tabla" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colFecha" text="Fecha" minWidth="140" maxWidth="170"/>
+            <TableColumn fx:id="colUsuario" text="Usuario" minWidth="100"/>
+            <TableColumn fx:id="colAccion" text="Acción" minWidth="150"/>
+            <TableColumn fx:id="colDetalle" text="Detalle" minWidth="260"/>
+        </columns>
+        <columnResizePolicy>
+            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+        </columnResizePolicy>
+    </TableView>
+
+    <Label fx:id="lblMensaje" styleClass="subtitulo"/>
+</VBox>

@@ -15,6 +15,7 @@ public class AuthService {
 
     private final UsuarioRepository repo = new UsuarioRepository();
     private final AuditoriaRepository auditoria = new AuditoriaRepository();
+    private final AlertaService alertas = new AlertaService();
 
     public Usuario login(String username, String password) throws AuthException {
         if (username == null || username.isBlank() || password == null || password.isEmpty()) {
@@ -43,6 +44,7 @@ public class AuthService {
             if (!PasswordUtil.verificar(password, u.getPasswordHash())) {
                 repo.incrementarIntentos(u.getId());
                 auditoria.registrar(u.getId(), u.getUsername(), "LOGIN_FALLIDO", "Contraseña incorrecta");
+                alertas.comprobarLoginsFallidos(u.getId(), u.getUsername());
                 throw new AuthException(MSG_CREDENCIALES);
             }
 
