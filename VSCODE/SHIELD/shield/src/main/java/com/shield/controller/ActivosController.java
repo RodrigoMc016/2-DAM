@@ -7,6 +7,7 @@ import com.shield.model.TipoActivo;
 import com.shield.model.Usuario;
 import com.shield.services.ActivoService;
 import com.shield.services.AsignacionService;
+import com.shield.services.RiesgoService;
 import com.shield.services.ServiceException;
 import com.shield.utils.Celdas;
 import javafx.beans.property.SimpleStringProperty;
@@ -34,7 +35,9 @@ import javafx.util.StringConverter;
 
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class ActivosController {
 
@@ -51,10 +54,12 @@ public class ActivosController {
     @FXML private TableColumn<Activo, String> colSerie;
     @FXML private TableColumn<Activo, String> colEstado;
     @FXML private TableColumn<Activo, String> colAsignado;
+    @FXML private TableColumn<Activo, String> colRiesgo;
     @FXML private TextField txtBuscar;
     @FXML private Button btnEditar;
     @FXML private Button btnEstado;
     @FXML private Button btnHistorial;
+    @FXML private Button btnSoftware;
     @FXML private Button btnAsignar;
     @FXML private Button btnRetirar;
     @FXML private Button btnReasignar;
@@ -63,6 +68,8 @@ public class ActivosController {
     private final ActivoService service = new ActivoService();
     private final AsignacionService asignaciones = new AsignacionService();
     private final ObservableList<Activo> datos = FXCollections.observableArrayList();
+    private final RiesgoService riesgo = new RiesgoService();
+    private Map<Integer, Integer> puntosRiesgo = new HashMap<>();
     private FilteredList<Activo> filtrados;
 
     @FXML
@@ -75,6 +82,11 @@ public class ActivosController {
         colEstado.setCellValueFactory(d -> new SimpleStringProperty(d.getValue().getEstado().toString()));
         colEstado.setCellFactory(Celdas.comoEtiqueta());
         colAsignado.setCellValueFactory(d -> new SimpleStringProperty(vacio(d.getValue().getAsignadoA())));
+        // Extra: puntuación de riesgo según las incidencias de los últimos 90 días
+        colRiesgo.setCellValueFactory(d -> new SimpleStringProperty(
+                RiesgoService.nivel(puntosRiesgo.getOrDefault(d.getValue().getId(), 0))));
+        colRiesgo.setCellFactory(Celdas.comoEtiqueta());
+        colRiesgo.setComparator((a, b) -> Integer.compare(nivelNumero(a), nivelNumero(b)));
 
         // Búsqueda y ordenación por columnas
         filtrados = new FilteredList<>(datos, a -> true);
@@ -96,6 +108,7 @@ public class ActivosController {
         btnEditar.setDisable(!haySeleccion);
         btnEstado.setDisable(!haySeleccion);
         btnHistorial.setDisable(!haySeleccion);
+        btnSoftware.setDisable(!haySeleccion);
         btnAsignar.setDisable(!haySeleccion || a.getEstado() != EstadoActivo.DISPONIBLE);
         btnRetirar.setDisable(!haySeleccion || a.getEstado() != EstadoActivo.EN_USO);
         btnReasignar.setDisable(!haySeleccion || a.getEstado() != EstadoActivo.EN_USO);
@@ -103,10 +116,15 @@ public class ActivosController {
 
     private void cargar() {
         try {
+            puntosRiesgo = riesgo.puntos();
             datos.setAll(service.listar());
         } catch (ServiceException e) {
             mostrarMensaje(e.getMessage());
         }
+    }
+
+    private int nivelNumero(String nivel) {
+        return "ALTA".equals(nivel) ? 2 : "MEDIA".equals(nivel) ? 1 : 0;
     }
 
     private void filtrar(String texto) {
@@ -353,6 +371,14 @@ public class ActivosController {
     }
 
     // ---------- Historial ----------
+
+    @FXML
+    private void onSoftware() {
+        Activo sel = tabla.getSelectionModel().getSelectedItem();
+        if (sel != null) {
+            com.shield.utils.DialogoSoftware.mostrar(sel);
+        }
+    }
 
     @FXML
     private void onHistorial() {

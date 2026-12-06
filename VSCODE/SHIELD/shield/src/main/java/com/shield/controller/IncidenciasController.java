@@ -72,6 +72,9 @@ public class IncidenciasController {
     private CheckBox chkAbiertas;
     @FXML
     private Button btnDetalle;
+
+    @FXML
+    private Button btnMensajes;
     @FXML
     private Button btnAsignar;
     @FXML
@@ -159,6 +162,7 @@ public class IncidenciasController {
     private void actualizarBotones(Incidencia i) {
         boolean hay = i != null;
         btnDetalle.setDisable(!hay);
+        btnMensajes.setDisable(!hay);
         btnAsignar.setDisable(!hay || !service.puedeAsignar(i));
 
         Optional<EstadoIncidencia> siguiente = hay ? service.siguiente(i) : Optional.empty();
@@ -268,6 +272,14 @@ public class IncidenciasController {
     }
 
     // ---------- Detalle ----------
+
+    @FXML
+    private void onMensajes() {
+        Incidencia sel = tabla.getSelectionModel().getSelectedItem();
+        if (sel != null) {
+            com.shield.utils.DialogoComentarios.mostrar(sel);
+        }
+    }
 
     @FXML
     private void onDetalle() {

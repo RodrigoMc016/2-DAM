@@ -49,6 +49,17 @@ public class AuthService {
             }
 
             repo.resetearIntentos(u.getId());
+
+            // Migración transparente: si la contraseña seguía guardada con BCrypt (o con parámetros
+            // antiguos), se vuelve a calcular con Argon2id ahora que conocemos el texto en claro.
+            if (PasswordUtil.necesitaActualizar(u.getPasswordHash())) {
+                try {
+                    repo.cambiarPassword(u.getId(), PasswordUtil.hash(password));
+                } catch (SQLException e) {
+                    System.err.println("No se pudo actualizar el hash de " + u.getUsername() + ": " + e.getMessage());
+                }
+            }
+
             SesionActual.iniciar(u);
             auditoria.registrar(u.getId(), u.getUsername(), "LOGIN", null);
             return u;

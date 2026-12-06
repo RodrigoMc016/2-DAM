@@ -37,6 +37,7 @@
 
     <FlowPane hgap="10" vgap="8" alignment="CENTER_LEFT">
         <Button fx:id="btnDetalle" text="Ver detalle" onAction="#onDetalle" styleClass="boton-secundario"/>
+        <Button fx:id="btnMensajes" text="Mensajes" onAction="#onMensajes" styleClass="boton-secundario"/>
         <Button fx:id="btnAsignar" text="Asignar" onAction="#onAsignar" styleClass="boton-secundario"/>
         <Button fx:id="btnAvanzar" text="Avanzar" onAction="#onAvanzar" styleClass="boton-secundario"/>
         <Button fx:id="btnReabrir" text="Reabrir" onAction="#onReabrir" styleClass="boton-secundario"/>

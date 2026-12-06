@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.shield.controller.InformesController" spacing="16">
+    <padding>
+        <Insets top="24" right="24" bottom="24" left="24"/>
+    </padding>
+
+    <Label text="Informes" styleClass="titulo-seccion"/>
+    <Label text="Resumen mensual de incidencias, alertas y accesos, listo para guardar en PDF." styleClass="subtitulo"/>
+
+    <VBox spacing="12" styleClass="panel">
+        <padding>
+            <Insets top="16" right="18" bottom="16" left="18"/>
+        </padding>
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Label text="Mes"/>
+            <ComboBox fx:id="cmbMes" prefWidth="150"/>
+            <Label text="Año"/>
+            <ComboBox fx:id="cmbAnio" prefWidth="100"/>
+        </HBox>
+        <Label fx:id="lblResumen" wrapText="true"/>
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Button text="Exportar a PDF" onAction="#onExportar" styleClass="boton-principal"/>
+            <Label fx:id="lblMensaje" wrapText="true"/>
+        </HBox>
+    </VBox>
+</VBox>

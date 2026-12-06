@@ -71,6 +71,8 @@ public class DashboardController {
     @FXML private Button btnActivos;
     @FXML private Button btnAlertas;
     @FXML private Button btnAuditoria;
+    @FXML private Button btnInformes;
+    @FXML private Button btnPerfil;
     @FXML private Label lblMenuGestion;
     @FXML private Label lblMenuSeguridad;
     @FXML private Label lblChatBadge;
@@ -136,6 +138,7 @@ public class DashboardController {
         mostrar(lblMenuGestion, admin || tecnico);
         mostrar(btnAlertas, admin || tecnico);
         mostrar(btnAuditoria, admin);
+        mostrar(btnInformes, admin || tecnico);
         mostrar(lblMenuSeguridad, admin || tecnico);
 
         mostrar(cardActivos, admin || tecnico);
@@ -214,6 +217,22 @@ public class DashboardController {
     }
 
     @FXML
+    private void onInformes() {
+        if (!SesionActual.tieneRol(Rol.ADMIN) && !SesionActual.tieneRol(Rol.TECNICO)) {
+            return;
+        }
+        abrirSeccion(btnInformes, "Informes.fxml");
+    }
+
+    @FXML
+    private void onPerfil() {
+        if (!SesionActual.haySesion()) {
+            return;
+        }
+        abrirSeccion(btnPerfil, "Perfil.fxml");
+    }
+
+    @FXML
     private void onLogout(ActionEvent event) throws Exception {
         if (avisosChat != null) {
             avisosChat.stop();
@@ -242,7 +261,7 @@ public class DashboardController {
     }
 
     private void marcarActivo(Button activo) {
-        for (Button b : List.of(btnInicio, btnIncidencias, btnChat, btnUsuarios, btnActivos, btnAlertas, btnAuditoria)) {
+        for (Button b : List.of(btnInicio, btnIncidencias, btnChat, btnUsuarios, btnActivos, btnAlertas, btnAuditoria, btnInformes, btnPerfil)) {
             b.getStyleClass().remove("activo");
         }
         activo.getStyleClass().add("activo");

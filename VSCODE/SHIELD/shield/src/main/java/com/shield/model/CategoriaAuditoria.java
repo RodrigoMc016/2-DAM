@@ -27,6 +27,7 @@ public enum CategoriaAuditoria {
             Map.entry("ACTIVATE_USER", "Usuario activado"),
             Map.entry("DEACTIVATE_USER", "Usuario desactivado"),
             Map.entry("RESET_PASSWORD", "Contraseña restablecida"),
+            Map.entry("CHANGE_OWN_PASSWORD", "Contraseña cambiada"),
             Map.entry("CREATE_ASSET", "Activo creado"),
             Map.entry("UPDATE_ASSET", "Activo editado"),
             Map.entry("CHANGE_ASSET_STATUS", "Estado de activo"),
@@ -37,7 +38,12 @@ public enum CategoriaAuditoria {
             Map.entry("ASSIGN_INCIDENT", "Incidencia asignada"),
             Map.entry("INCIDENT_STATUS", "Estado de incidencia"),
             Map.entry("CHANGE_INCIDENT_PRIORITY", "Prioridad cambiada"),
-            Map.entry("ALERT_STATUS", "Alerta actualizada"));
+            Map.entry("ALERT_STATUS", "Alerta actualizada"),
+            Map.entry("EXPORT_REPORT", "Informe exportado"),
+            Map.entry("SCAN_ASSET_SOFTWARE", "Análisis de vulnerabilidades"),
+            Map.entry("ADD_ASSET_SOFTWARE", "Software añadido"),
+            Map.entry("REMOVE_ASSET_SOFTWARE", "Software quitado"),
+            Map.entry("COMMENT_INCIDENT", "Mensaje en incidencia"));
 
     private final String etiqueta;
     private final String claseCss;
@@ -69,7 +75,7 @@ public enum CategoriaAuditoria {
         if (accion.equals("LOGOUT")) {
             return SESION;
         }
-        if (accion.endsWith("_USER") || accion.equals("RESET_PASSWORD")) {
+        if (accion.endsWith("_USER") || accion.equals("RESET_PASSWORD") || accion.equals("CHANGE_OWN_PASSWORD")) {
             return USUARIOS;
         }
         if (accion.contains("ASSET")) {
