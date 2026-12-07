@@ -423,7 +423,7 @@ public class DashboardController {
     private void configurarResponsive() {
         // Las tarjetas se reparten todo el ancho disponible en vez de quedarse con un tamaño fijo
         Responsive.repartir(panelKpi, 190, true);
-        Responsive.repartir(panelGraficos, 340, true);
+        Responsive.filaOColumna(panelGraficos, 370);  // en fila si caben, en columna si la ventana es estrecha
         Responsive.repartir(panelRecientes, 262, false);
 
         // Con la ventana estrecha el menú se pliega solo y muestra únicamente los iconos
