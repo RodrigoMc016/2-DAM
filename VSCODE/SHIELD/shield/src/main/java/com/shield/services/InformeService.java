@@ -1,5 +1,6 @@
 package com.shield.services;
 
+import com.shield.utils.Registro;
 import com.shield.model.InformeMensual;
 import com.shield.model.Rol;
 import com.shield.model.Usuario;
@@ -25,7 +26,7 @@ public class InformeService {
         try {
             return repo.cargar(anio, mes);
         } catch (SQLException e) {
-            e.printStackTrace();
+            Registro.error(e);
             throw new ServiceException("Error de base de datos");
         }
     }

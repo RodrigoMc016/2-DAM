@@ -1,5 +1,6 @@
 package com.shield.services;
 
+import com.shield.utils.Registro;
 import com.shield.model.Usuario;
 import com.shield.repository.AuditoriaRepository;
 import com.shield.repository.UsuarioRepository;
@@ -88,7 +89,7 @@ public class AuthService {
                 try {
                     repo.cambiarPassword(u.getId(), PasswordUtil.hash(password));
                 } catch (SQLException e) {
-                    System.err.println("No se pudo actualizar el hash de " + u.getUsername() + ": " + e.getMessage());
+                    Registro.aviso("No se pudo actualizar el hash de " + u.getUsername(), e);
                 }
             }
 
@@ -97,7 +98,7 @@ public class AuthService {
             return u;
 
         } catch (SQLException e) {
-            e.printStackTrace();
+            Registro.error(e);
             throw new AuthException("Error de conexión con la base de datos");
         }
     }
@@ -113,7 +114,7 @@ public class AuthService {
                 auditoria.registrar(u.getId(), u.getUsername(), "CUENTA_BLOQUEADA",
                         MINUTOS_BLOQUEO + " min tras " + MAX_INTENTOS + " fallos seguidos");
             } catch (SQLException e) {
-                System.err.println("No se pudo bloquear la cuenta (¿falta ejecutar database/seguridad.sql?): " + e.getMessage());
+                Registro.aviso("No se pudo bloquear la cuenta (¿falta ejecutar database/seguridad.sql?)", e);
             }
         }
     }

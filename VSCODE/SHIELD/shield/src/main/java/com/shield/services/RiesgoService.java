@@ -1,5 +1,6 @@
 package com.shield.services;
 
+import com.shield.utils.Registro;
 import com.shield.model.Rol;
 import com.shield.repository.RiesgoRepository;
 import com.shield.security.SesionActual;
@@ -21,7 +22,7 @@ public class RiesgoService {
         try {
             return repo.puntosPorActivo(DIAS);
         } catch (SQLException e) {
-            e.printStackTrace();
+            Registro.error(e);
             throw new ServiceException("Error de base de datos");
         }
     }

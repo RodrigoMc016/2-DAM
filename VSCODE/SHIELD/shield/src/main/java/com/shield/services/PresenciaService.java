@@ -1,5 +1,6 @@
 package com.shield.services;
 
+import com.shield.utils.Registro;
 import com.shield.model.Usuario;
 import com.shield.repository.PresenciaRepository;
 import com.shield.security.SesionActual;
@@ -31,7 +32,7 @@ public class PresenciaService {
         try {
             repo.latido(u.getId());
         } catch (SQLException e) {
-            System.err.println("Presencia - error de base de datos: " + e.getMessage());
+            Registro.aviso("Presencia - error de base de datos", e);
             throw new ServiceException("No se pudo actualizar el estado en línea. ¿Has ejecutado database/presencia.sql?");
         }
     }
@@ -45,7 +46,7 @@ public class PresenciaService {
         try {
             repo.desconectar(u.getId());
         } catch (SQLException e) {
-            System.err.println("Presencia - no se pudo marcar la desconexión: " + e.getMessage());
+            Registro.aviso("Presencia - no se pudo marcar la desconexión", e);
         }
     }
 }

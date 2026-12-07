@@ -1,5 +1,6 @@
 package com.shield.services;
 
+import com.shield.utils.Registro;
 import com.shield.model.Alerta;
 import com.shield.model.Rol;
 import com.shield.model.Usuario;
@@ -28,7 +29,7 @@ public class AlertaService {
         try {
             return repo.listar(soloPendientes);
         } catch (SQLException e) {
-            e.printStackTrace();
+            Registro.error(e);
             throw new ServiceException("No se pudieron leer las alertas");
         }
     }
@@ -52,7 +53,7 @@ public class AlertaService {
             auditoria.registrar(actor.getId(), actor.getUsername(), "ALERT_STATUS",
                     "Alerta #" + alerta.id() + " -> " + nuevo);
         } catch (SQLException e) {
-            e.printStackTrace();
+            Registro.error(e);
             throw new ServiceException("No se pudo actualizar la alerta");
         }
     }
@@ -84,7 +85,7 @@ public class AlertaService {
                 }
             }
         } catch (SQLException e) {
-            e.printStackTrace();
+            Registro.error(e);
             throw new ServiceException("No se pudieron evaluar las reglas de alerta");
         }
         return nuevas;
@@ -105,7 +106,7 @@ public class AlertaService {
                 }
             }
         } catch (SQLException e) {
-            System.err.println("No se pudo comprobar la regla de logins fallidos: " + e.getMessage());
+            Registro.aviso("No se pudo comprobar la regla de logins fallidos", e);
         }
     }
 

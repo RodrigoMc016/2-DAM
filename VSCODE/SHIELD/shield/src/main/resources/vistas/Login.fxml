@@ -3,52 +3,31 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.Group?>
 <?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.shape.SVGPath?>
 
-<HBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="com.shield.controller.LoginController" fx:id="raiz" styleClass="login-derecha">
+<StackPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.shield.controller.LoginController" fx:id="raiz" styleClass="login-fondo">
 
-    <!-- Panel de marca -->
-    <VBox fx:id="panelMarca" styleClass="login-lateral" prefWidth="400" minWidth="340" maxWidth="580" alignment="CENTER_LEFT" spacing="22">
-        <padding>
-            <Insets top="48" right="44" bottom="48" left="48"/>
-        </padding>
+    <!-- Tarjeta central de inicio de sesión -->
+    <VBox spacing="12" prefWidth="400" minWidth="300" maxWidth="400" maxHeight="-Infinity" alignment="CENTER" styleClass="login-tarjeta">
+            <padding>
+                <Insets top="30" right="38" bottom="30" left="38"/>
+            </padding>
 
-        <HBox spacing="14" alignment="CENTER_LEFT">
-            <Group>
-                <SVGPath styleClass="logo-icono" scaleX="1.8" scaleY="1.8"
-                         content="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/>
-            </Group>
-            <Label text="SHIELD" styleClass="login-marca"/>
-        </HBox>
-
-        <Label text="Gestión de activos y ciberseguridad para tu empresa"
-               styleClass="login-lema" wrapText="true"/>
-
-        <VBox spacing="12">
-            <HBox spacing="10" alignment="CENTER_LEFT">
-                <SVGPath styleClass="icono-check" content="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
-                <Label text="Inventario y asignación de equipos" styleClass="login-punto"/>
-            </HBox>
-            <HBox spacing="10" alignment="CENTER_LEFT">
-                <SVGPath styleClass="icono-check" content="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
-                <Label text="Incidencias técnicas y de seguridad" styleClass="login-punto"/>
-            </HBox>
-            <HBox spacing="10" alignment="CENTER_LEFT">
-                <SVGPath styleClass="icono-check" content="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
-                <Label text="Alertas, auditoría y chat del equipo" styleClass="login-punto"/>
-            </HBox>
-        </VBox>
-    </VBox>
-
-    <!-- Formulario -->
-    <StackPane HBox.hgrow="ALWAYS">
-        <VBox spacing="14" maxWidth="320" maxHeight="-Infinity">
+            <VBox alignment="CENTER" spacing="6">
+                <StackPane>
+                    <Group><SVGPath styleClass="logo-icono-claro" scaleX="3.6" scaleY="3.6" content="M3.5 2 H8 Q12 4 16 2 H20.5 V11 C20.5 16.5 16.8 20.8 12 23 C7.2 20.8 3.5 16.5 3.5 11 Z"/></Group>
+                    <ImageView fitWidth="44" fitHeight="44" preserveRatio="true" smooth="true" translateY="-3">
+                        <image><Image url="@../img/shield-128.png"/></image>
+                    </ImageView>
+                </StackPane>
+                <Region prefHeight="8"/>
+                <Label text="SHIELD" styleClass="login-marca-tarjeta"/>
+            </VBox>
             <Label text="Bienvenido de nuevo" styleClass="titulo"/>
             <Label text="Inicia sesión con tu cuenta de Shield" styleClass="subtitulo"/>
-
-            <Region prefHeight="8"/>
 
             <VBox spacing="6">
                 <Label text="Usuario" style="-fx-font-weight: bold;"/>
@@ -72,6 +51,11 @@
 
             <Button fx:id="btnLogin" text="Iniciar sesión" maxWidth="Infinity"
                     defaultButton="true" onAction="#onLogin" styleClass="boton-principal"/>
-        </VBox>
-    </StackPane>
-</HBox>
+    </VBox>
+
+    <!-- Lema anclado abajo -->
+    <Label text="Gestión de activos y ciberseguridad para tu empresa"
+           styleClass="login-lema-pie" wrapText="true" textAlignment="CENTER" StackPane.alignment="BOTTOM_CENTER">
+        <StackPane.margin><Insets bottom="22"/></StackPane.margin>
+    </Label>
+</StackPane>

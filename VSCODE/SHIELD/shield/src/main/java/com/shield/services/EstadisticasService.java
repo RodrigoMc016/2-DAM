@@ -1,5 +1,6 @@
 package com.shield.services;
 
+import com.shield.utils.Registro;
 import com.shield.model.Rol;
 import com.shield.model.Usuario;
 import com.shield.repository.EstadisticasRepository;
@@ -67,7 +68,7 @@ public class EstadisticasService {
     }
 
     private ServiceException errorBd(SQLException e) {
-        e.printStackTrace();
+        Registro.error(e);
         return new ServiceException("No se pudieron cargar las cifras");
     }
 }

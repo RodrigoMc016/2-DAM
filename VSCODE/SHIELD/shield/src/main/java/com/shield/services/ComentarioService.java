@@ -1,5 +1,6 @@
 package com.shield.services;
 
+import com.shield.utils.Registro;
 import com.shield.model.Comentario;
 import com.shield.model.EstadoIncidencia;
 import com.shield.model.Incidencia;
@@ -67,7 +68,7 @@ public class ComentarioService {
     }
 
     private ServiceException errorBd(SQLException e) {
-        e.printStackTrace();
+        Registro.error(e);
         return new ServiceException("Error de base de datos");
     }
 }

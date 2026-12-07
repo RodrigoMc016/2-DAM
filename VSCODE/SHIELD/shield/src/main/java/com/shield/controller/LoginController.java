@@ -1,5 +1,6 @@
 package com.shield.controller;
 
+import com.shield.utils.Registro;
 import com.shield.services.AuthException;
 import com.shield.services.AuthService;
 import com.shield.services.CodigoDosPasosRequerido;
@@ -13,8 +14,7 @@ import javafx.scene.control.CheckBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
-import javafx.scene.layout.HBox;
-import javafx.scene.layout.VBox;
+import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 
 import java.util.Optional;
@@ -25,8 +25,7 @@ public class LoginController {
     @FXML private PasswordField txtPassword;
     @FXML private Label lblError;
     @FXML private Button btnLogin;
-    @FXML private HBox raiz;
-    @FXML private VBox panelMarca;
+    @FXML private StackPane raiz;
     @FXML private TextField txtPasswordVisible;
     @FXML private CheckBox chkMostrar;
     @FXML private CheckBox chkRecordar;
@@ -35,9 +34,6 @@ public class LoginController {
 
     @FXML
     private void initialize() {
-        // El panel azul ocupa el 42 % de la ventana (entre su mínimo y su máximo)
-        panelMarca.prefWidthProperty().bind(raiz.widthProperty().multiply(0.42));
-
         // "Mostrar contraseña": el campo de texto y el de contraseña comparten el mismo texto
         txtPasswordVisible.textProperty().bindBidirectional(txtPassword.textProperty());
         chkMostrar.selectedProperty().addListener((obs, antes, mostrar) -> {
@@ -81,7 +77,7 @@ public class LoginController {
             mostrarError(e.getMessage());
             txtPassword.clear();
         } catch (Exception e) {
-            e.printStackTrace();
+            Registro.error(e);
             mostrarError("No se pudo abrir el panel");
         }
     }

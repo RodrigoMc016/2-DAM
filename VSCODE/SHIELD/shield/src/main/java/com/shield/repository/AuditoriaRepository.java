@@ -1,5 +1,6 @@
 package com.shield.repository;
 
+import com.shield.utils.Registro;
 import com.shield.model.RegistroAuditoria;
 import com.shield.utils.DBConnection;
 
@@ -33,7 +34,7 @@ public class AuditoriaRepository {
             ps.setString(4, limitar(detalle, 255));
             ps.executeUpdate();
         } catch (SQLException e) {
-            System.err.println("No se pudo registrar la auditoría: " + e.getMessage());
+            Registro.aviso("No se pudo registrar la auditoría", e);
         }
     }
 

@@ -1,5 +1,6 @@
 package com.shield.services;
 
+import com.shield.utils.Registro;
 import com.shield.model.Activo;
 import com.shield.model.EstadoActivo;
 import com.shield.model.EventoActivo;
@@ -180,7 +181,7 @@ public class ActivoService {
     }
 
     private ServiceException errorBd(SQLException e) {
-        e.printStackTrace();
+        Registro.error(e);
         return new ServiceException("Error de base de datos");
     }
 }

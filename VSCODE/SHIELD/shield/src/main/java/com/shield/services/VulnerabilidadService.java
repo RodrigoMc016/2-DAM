@@ -1,5 +1,6 @@
 package com.shield.services;
 
+import com.shield.utils.Registro;
 import com.shield.model.Activo;
 import com.shield.model.HallazgoSoftware;
 import com.shield.model.Rol;
@@ -72,7 +73,7 @@ public class VulnerabilidadService {
                     "activo=" + equipo.getCodigo() + ", programas=" + programas.size());
             return resultado;
         } catch (SQLException e) {
-            e.printStackTrace();
+            Registro.error(e);
             throw new ServiceException("Error de base de datos");
         }
     }

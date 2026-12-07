@@ -1,5 +1,6 @@
 package com.shield.services;
 
+import com.shield.utils.Registro;
 import com.shield.model.Conversacion;
 import com.shield.model.MensajeChat;
 import com.shield.model.Usuario;
@@ -113,7 +114,7 @@ public class ChatService {
 
     private ServiceException errorBd(SQLException e) {
         // Solo el mensaje: el chat consulta cada pocos segundos y no queremos llenar la consola
-        System.err.println("Chat - error de base de datos: " + e.getMessage());
+        Registro.aviso("Chat - error de base de datos", e);
         return new ServiceException("No se pudo conectar con el chat. ¿Has ejecutado database/chat.sql y database/presencia.sql?");
     }
 }

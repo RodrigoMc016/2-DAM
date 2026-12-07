@@ -1,5 +1,6 @@
 package com.shield.services;
 
+import com.shield.utils.Registro;
 import com.shield.model.Rol;
 import com.shield.model.Usuario;
 import com.shield.repository.AuditoriaRepository;
@@ -103,7 +104,7 @@ public class UsuarioService {
             repo.desbloquear(id);
             auditoria.registrar(actor.getId(), actor.getUsername(), "UNLOCK_USER", "id=" + id);
         } catch (SQLException e) {
-            e.printStackTrace();
+            Registro.error(e);
             throw new ServiceException("No se pudo desbloquear (¿falta ejecutar database/seguridad.sql?)");
         }
     }
@@ -162,7 +163,7 @@ public class UsuarioService {
     }
 
     private ServiceException errorBd(SQLException e) {
-        e.printStackTrace();
+        Registro.error(e);
         return new ServiceException("Error de base de datos");
     }
 }

@@ -1,5 +1,6 @@
 package com.shield.services;
 
+import com.shield.utils.Registro;
 import com.shield.model.Rol;
 import com.shield.model.Software;
 import com.shield.model.Usuario;
@@ -72,7 +73,7 @@ public class SoftwareService {
     }
 
     private ServiceException errorBd(SQLException e) {
-        e.printStackTrace();
+        Registro.error(e);
         return new ServiceException("Error de base de datos");
     }
 }

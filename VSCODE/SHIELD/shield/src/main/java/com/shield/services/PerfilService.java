@@ -1,5 +1,6 @@
 package com.shield.services;
 
+import com.shield.utils.Registro;
 import com.shield.model.MiEquipo;
 import com.shield.model.Usuario;
 import com.shield.repository.AuditoriaRepository;
@@ -119,7 +120,7 @@ public class PerfilService {
     }
 
     private ServiceException errorBd(SQLException e) {
-        e.printStackTrace();
+        Registro.error(e);
         if (e.getMessage() != null && e.getMessage().contains("totp_secreto")) {
             return new ServiceException("Falta ejecutar database/seguridad.sql en MySQL");
         }

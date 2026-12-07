@@ -1,5 +1,6 @@
 package com.shield.controller;
 
+import com.shield.utils.Registro;
 import com.shield.model.EstadoIncidencia;
 import com.shield.model.Incidencia;
 import com.shield.model.Rol;
@@ -570,7 +571,7 @@ public class DashboardController {
             Platform.runLater(() -> Dialogos.aviso("Sesión caducada",
                     "Se cerró tu sesión tras " + minutosInactividad + " minutos sin actividad."));
         } catch (IOException e) {
-            e.printStackTrace();
+            Registro.error(e);
         }
     }
 
@@ -584,7 +585,7 @@ public class DashboardController {
             contenido.getChildren().setAll(vista);
             marcarActivo(boton);
         } catch (IOException e) {
-            e.printStackTrace();
+            Registro.error(e);
             onInicio();
             lblSeccion.setText("No se pudo abrir la sección " + boton.getText());
         }

@@ -1,5 +1,6 @@
 package com.shield.services;
 
+import com.shield.utils.Registro;
 import com.shield.model.RegistroAuditoria;
 import com.shield.model.Rol;
 import com.shield.repository.AuditoriaRepository;
@@ -21,7 +22,7 @@ public class AuditoriaService {
         try {
             return repo.listar(a, t, LIMITE);
         } catch (SQLException e) {
-            e.printStackTrace();
+            Registro.error(e);
             throw new ServiceException("No se pudo leer la auditoría");
         }
     }
@@ -31,7 +32,7 @@ public class AuditoriaService {
         try {
             return repo.acciones();
         } catch (SQLException e) {
-            e.printStackTrace();
+            Registro.error(e);
             throw new ServiceException("No se pudo leer la auditoría");
         }
     }

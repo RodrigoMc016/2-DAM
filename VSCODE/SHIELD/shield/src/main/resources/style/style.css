@@ -127,40 +127,6 @@
     -fx-opacity: 0.45;
 }
 
-/* ---------- Login ---------- */
-
-.login-lateral {
-    -fx-background-color: linear-gradient(to bottom right, #1e3a8a, #172554);
-}
-
-.login-lateral .label {
-    -fx-text-fill: #e0e7ff;
-}
-
-.login-lateral .login-marca {
-    -fx-font-size: 30px;
-    -fx-font-weight: bold;
-    -fx-text-fill: white;
-}
-
-.login-lateral .login-lema {
-    -fx-font-size: 17px;
-    -fx-text-fill: white;
-}
-
-.login-lateral .login-punto {
-    -fx-font-size: 13px;
-    -fx-text-fill: #c7d2fe;
-}
-
-.login-derecha {
-    -fx-background-color: -blanco;
-}
-
-.icono-check {
-    -fx-fill: #60a5fa;
-}
-
 /* ---------- Menú lateral ---------- */
 
 .menu {
@@ -850,10 +816,6 @@
     -fx-padding: 24 32;
 }
 
-.banner-escudo {
-    -fx-fill: rgba(255, 255, 255, 0.15);
-}
-
 /* Bahnschrift viene con Windows 10/11: letra moderna y técnica */
 .banner .saludo {
     -fx-font-family: "Bahnschrift";
@@ -1201,3 +1163,119 @@
 .table-cell.sla-pronto { -fx-text-fill: #d97706; -fx-font-weight: bold; }
 .ticket-vencida { -fx-border-color: #dc2626; -fx-border-width: 1.5; -fx-border-radius: 12; }
 .ticket-sla-vencida { -fx-text-fill: #dc2626; -fx-font-weight: bold; -fx-font-size: 12px; }
+
+/* Escudo heráldico detrás del caballero (banner del inicio) */
+.banner-escudo-her {
+    -fx-fill: rgba(255, 255, 255, 0.18);
+    -fx-stroke: rgba(255, 255, 255, 0.45);
+    -fx-stroke-width: 0.6;
+}
+
+/* ---------- Login: tarjeta centrada sobre fondo corporativo ---------- */
+
+.login-fondo {
+    -fx-background-color: #0b1b4d;
+    -fx-background-image: url("../img/fondo-login.jpg");
+    -fx-background-size: cover;
+    -fx-background-position: center center;
+    -fx-background-repeat: no-repeat;
+}
+
+.login-tarjeta {
+    -fx-background-color: white;
+    -fx-background-radius: 14;
+    -fx-effect: dropshadow(gaussian, rgba(2, 8, 30, 0.45), 40, 0.1, 0, 14);
+}
+
+.login-tarjeta .label {
+    -fx-text-fill: #1f2937;
+}
+
+.login-tarjeta .titulo, .login-tarjeta .subtitulo {
+    -fx-alignment: center;
+    -fx-max-width: infinity;
+    -fx-text-alignment: center;
+}
+
+.login-marca-tarjeta {
+    -fx-font-family: "Bahnschrift";
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1e3a8a;
+}
+
+.login-tarjeta .login-marca-tarjeta {
+    -fx-text-fill: #1e3a8a;
+}
+
+.logo-icono-claro {
+    -fx-fill: #dbeafe;
+    -fx-stroke: #1e3a8a;
+    -fx-stroke-width: 0.5;
+}
+
+.login-lema-pie {
+    -fx-font-size: 14px;
+    -fx-text-fill: rgba(255, 255, 255, 0.85);
+}
+
+/* La tarjeta del login es siempre clara, también con el tema oscuro:
+   se redefine la paleta solo dentro de ella para que campos y casillas combinen */
+.login-tarjeta {
+    -blanco: white;
+    -g50: #f8fafc;
+    -g100: #f1f5f9;
+    -g200: #e2e8f0;
+    -g300: #cbd5e1;
+    -g400: #94a3b8;
+    -g500: #64748b;
+    -g600: #475569;
+    -g700: #334155;
+    -g800: #1e293b;
+    -g900: #0f172a;
+    -acento-suave: #dbeafe;
+}
+
+.login-tarjeta .text-field, .login-tarjeta .password-field {
+    -fx-background-color: #f8fafc;
+    -fx-background-radius: 8;
+    -fx-border-color: #cbd5e1;
+    -fx-border-radius: 8;
+    -fx-text-fill: #0f172a;
+    -fx-prompt-text-fill: #94a3b8;
+    -fx-padding: 10 12;
+}
+
+.login-tarjeta .text-field:focused, .login-tarjeta .password-field:focused {
+    -fx-background-color: white;
+    -fx-border-color: #2563eb;
+}
+
+.login-tarjeta .check-box {
+    -fx-text-fill: #475569;
+    -fx-font-size: 12px;
+}
+
+.login-tarjeta .check-box .box {
+    -fx-background-color: white;
+    -fx-background-radius: 4;
+    -fx-border-color: #94a3b8;
+    -fx-border-radius: 4;
+}
+
+.login-tarjeta .check-box:selected .box {
+    -fx-background-color: #2563eb;
+    -fx-border-color: #2563eb;
+}
+
+.login-tarjeta .check-box:selected .mark {
+    -fx-background-color: white;
+}
+
+.login-tarjeta .subtitulo {
+    -fx-text-fill: #64748b;
+}
+
+.login-tarjeta .error {
+    -fx-text-fill: #dc2626;
+}
