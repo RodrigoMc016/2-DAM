@@ -16,10 +16,11 @@
             <Label text="Registro de todo lo que ocurre en Shield" styleClass="subtitulo"/>
         </VBox>
         <Region HBox.hgrow="ALWAYS"/>
-        <ComboBox fx:id="cbAccion" prefWidth="220" onAction="#onBuscar"/>
-        <TextField fx:id="txtBuscar" promptText="Usuario o detalle..." prefWidth="220" onAction="#onBuscar"/>
+        <ComboBox fx:id="cbAccion" prefWidth="220" minWidth="120" onAction="#onBuscar"/>
+        <TextField fx:id="txtBuscar" promptText="Usuario o detalle..." prefWidth="220" minWidth="110" onAction="#onBuscar"/>
         <Button text="Buscar" onAction="#onBuscar" styleClass="boton-principal"/>
         <Button text="Limpiar" onAction="#onLimpiar" styleClass="boton-secundario"/>
+        <Button text="Exportar CSV" onAction="#onExportarCsv" styleClass="boton-secundario"/>
     </HBox>
 
     <!-- Leyenda de colores: pulsar un chip filtra por ese tipo de registro -->

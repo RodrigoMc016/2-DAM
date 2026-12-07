@@ -4,6 +4,7 @@ import com.shield.model.Alerta;
 import com.shield.services.AlertaService;
 import com.shield.services.ServiceException;
 import com.shield.utils.Celdas;
+import com.shield.utils.ExportarCsv;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -119,5 +120,10 @@ public class AlertasController {
         Alerta a = tabla.getSelectionModel().getSelectedItem();
         btnRevisar.setDisable(a == null || !"ABIERTA".equals(a.estado()));
         btnCerrar.setDisable(a == null || "CERRADA".equals(a.estado()));
+    }
+
+    @FXML
+    private void onExportarCsv() {
+        ExportarCsv.exportar(tabla, "alertas");
     }
 }

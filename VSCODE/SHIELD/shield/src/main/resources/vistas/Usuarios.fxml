@@ -13,6 +13,7 @@
     <HBox alignment="CENTER_LEFT" spacing="10">
         <Label text="Gestión de usuarios" styleClass="titulo-seccion"/>
         <Region HBox.hgrow="ALWAYS"/>
+        <Button text="Exportar CSV" onAction="#onExportarCsv" styleClass="boton-secundario"/>
         <Button text="Nuevo usuario" onAction="#onNuevo" styleClass="boton-principal"/>
     </HBox>
 
@@ -34,6 +35,7 @@
         <Button fx:id="btnEditar" text="Editar" onAction="#onEditar" styleClass="boton-secundario"/>
         <Button fx:id="btnEstado" text="Desactivar" onAction="#onCambiarEstado" styleClass="boton-secundario"/>
         <Button fx:id="btnReset" text="Restablecer contraseña" onAction="#onRestablecer" styleClass="boton-secundario"/>
+        <Button fx:id="btnDesbloquear" text="Desbloquear cuenta" onAction="#onDesbloquear" styleClass="boton-secundario"/>
         <Label fx:id="lblMensaje" styleClass="subtitulo"/>
     </HBox>
 </VBox>

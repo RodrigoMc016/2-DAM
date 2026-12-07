@@ -7,6 +7,7 @@ import com.shield.repository.PerfilRepository;
 import com.shield.repository.UsuarioRepository;
 import com.shield.security.PasswordUtil;
 import com.shield.security.SesionActual;
+import com.shield.security.Totp;
 
 import java.sql.SQLException;
 import java.util.List;
@@ -61,6 +62,55 @@ public class PerfilService {
         }
     }
 
+    // ---------- Verificación en dos pasos ----------
+
+    public boolean tieneDosPasos() throws ServiceException {
+        Usuario yo = exigirSesion();
+        try {
+            return usuarios.secretoTotp(yo.getId()).isPresent();
+        } catch (SQLException e) {
+            return false; // sin la columna de seguridad.sql no se puede tener 2FA
+        }
+    }
+
+    /** Clave nueva para enseñar al usuario; no se guarda hasta que escriba un código correcto. */
+    public String nuevaClaveDosPasos() throws ServiceException {
+        exigirSesion();
+        return Totp.generarSecreto();
+    }
+
+    public void activarDosPasos(String clave, String codigo) throws ServiceException {
+        Usuario yo = exigirSesion();
+        if (!Totp.verificar(clave, codigo)) {
+            throw new ServiceException("El código no es correcto. Comprueba la hora del móvil e inténtalo de nuevo");
+        }
+        try {
+            usuarios.guardarSecretoTotp(yo.getId(), clave);
+            auditoria.registrar(yo.getId(), yo.getUsername(), "ENABLE_2FA", "id=" + yo.getId());
+        } catch (SQLException e) {
+            throw errorBd(e);
+        }
+    }
+
+    public void desactivarDosPasos(String password) throws ServiceException {
+        Usuario yo = exigirSesion();
+        if (password == null || password.isEmpty()) {
+            throw new ServiceException("Escribe tu contraseña");
+        }
+        try {
+            String hash = usuarios.buscarPorUsername(yo.getUsername())
+                    .orElseThrow(() -> new ServiceException("Usuario no encontrado")).getPasswordHash();
+            if (!PasswordUtil.verificar(password, hash)) {
+                auditoria.registrar(yo.getId(), yo.getUsername(), "DISABLE_2FA", "rechazado: contraseña incorrecta");
+                throw new ServiceException("La contraseña no es correcta");
+            }
+            usuarios.guardarSecretoTotp(yo.getId(), null);
+            auditoria.registrar(yo.getId(), yo.getUsername(), "DISABLE_2FA", "id=" + yo.getId());
+        } catch (SQLException e) {
+            throw errorBd(e);
+        }
+    }
+
     private Usuario exigirSesion() throws ServiceException {
         if (!SesionActual.haySesion()) {
             throw new ServiceException("Debes iniciar sesión");
@@ -70,6 +120,9 @@ public class PerfilService {
 
     private ServiceException errorBd(SQLException e) {
         e.printStackTrace();
+        if (e.getMessage() != null && e.getMessage().contains("totp_secreto")) {
+            return new ServiceException("Falta ejecutar database/seguridad.sql en MySQL");
+        }
         return new ServiceException("Error de base de datos");
     }
 }

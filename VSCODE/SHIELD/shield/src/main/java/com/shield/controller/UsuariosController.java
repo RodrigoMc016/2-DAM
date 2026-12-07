@@ -1,6 +1,9 @@
 package com.shield.controller;
 
 import com.shield.utils.Celdas;
+import com.shield.utils.ExportarCsv;
+import com.shield.utils.Notificacion;
+import com.shield.utils.Dialogos;
 import com.shield.model.Rol;
 import com.shield.model.Usuario;
 import com.shield.services.ServiceException;
@@ -11,7 +14,6 @@ import javafx.collections.FXCollections;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.geometry.Insets;
-import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.ComboBox;
@@ -36,6 +38,7 @@ public class UsuariosController {
     @FXML private Button btnEditar;
     @FXML private Button btnEstado;
     @FXML private Button btnReset;
+    @FXML private Button btnDesbloquear;
     @FXML private Label lblMensaje;
 
     private final UsuarioService service = new UsuarioService();
@@ -56,6 +59,7 @@ public class UsuariosController {
         btnEditar.disableProperty().bind(tabla.getSelectionModel().selectedItemProperty().isNull());
         btnEstado.disableProperty().bind(tabla.getSelectionModel().selectedItemProperty().isNull());
         btnReset.disableProperty().bind(tabla.getSelectionModel().selectedItemProperty().isNull());
+        btnDesbloquear.disableProperty().bind(tabla.getSelectionModel().selectedItemProperty().isNull());
 
         tabla.getSelectionModel().selectedItemProperty().addListener((obs, anterior, actual) -> {
             if (actual != null) {
@@ -64,6 +68,13 @@ public class UsuariosController {
         });
 
         cargar();
+        String buscado = com.shield.utils.BusquedaGlobal.consumir();
+        if (buscado != null) {
+            tabla.getItems().stream().filter(u -> u.getUsername().equals(buscado)).findFirst().ifPresent(u -> {
+                tabla.getSelectionModel().select(u);
+                tabla.scrollTo(u);
+            });
+        }
     }
 
     private void cargar() {
@@ -167,23 +178,19 @@ public class UsuariosController {
         boolean nuevoEstado = !sel.isActivo();
         String accion = nuevoEstado ? "activar" : "desactivar";
 
-        Alert confirmar = new Alert(Alert.AlertType.CONFIRMATION,
+        boolean seguir = Dialogos.confirmar("Confirmar", "¿Quieres " + accion + " esta cuenta?",
                 "¿Quieres " + accion + " la cuenta de " + sel.getUsername() + "?",
-                ButtonType.YES, ButtonType.NO);
-        confirmar.setHeaderText(null);
-        confirmar.setTitle("Confirmar");
-
-        confirmar.showAndWait().ifPresent(r -> {
-            if (r == ButtonType.YES) {
-                try {
-                    service.cambiarActivo(sel.getId(), nuevoEstado);
-                    cargar();
-                    mostrarMensaje("Cuenta " + (nuevoEstado ? "activada" : "desactivada"));
-                } catch (ServiceException e) {
-                    mostrarMensaje(e.getMessage());
-                }
+                Character.toUpperCase(accion.charAt(0)) + accion.substring(1), !nuevoEstado);
+        if (seguir) {
+            try {
+                service.cambiarActivo(sel.getId(), nuevoEstado);
+                cargar();
+                mostrarMensaje("Cuenta " + (nuevoEstado ? "activada" : "desactivada"));
+                Notificacion.ok("Cuenta " + (nuevoEstado ? "activada" : "desactivada"));
+            } catch (ServiceException e) {
+                mostrarMensaje(e.getMessage());
             }
-        });
+        }
     }
 
     // ---------- Restablecer contraseña ----------
@@ -241,6 +248,7 @@ public class UsuariosController {
     private Dialog<ButtonType> crearDialogo(String titulo, String textoOk, GridPane grid, Label lblError) {
         Dialog<ButtonType> dialog = new Dialog<>();
         dialog.setTitle(titulo);
+        Dialogos.preparar(dialog);
         dialog.getDialogPane().getButtonTypes().addAll(ButtonType.OK, ButtonType.CANCEL);
         ((Button) dialog.getDialogPane().lookupButton(ButtonType.OK)).setText(textoOk);
         ((Button) dialog.getDialogPane().lookupButton(ButtonType.CANCEL)).setText("Cancelar");
@@ -253,5 +261,25 @@ public class UsuariosController {
 
     private void mostrarMensaje(String mensaje) {
         lblMensaje.setText(mensaje);
+    }
+
+    @FXML
+    private void onExportarCsv() {
+        ExportarCsv.exportar(tabla, "usuarios");
+    }
+
+    @FXML
+    private void onDesbloquear() {
+        Usuario sel = tabla.getSelectionModel().getSelectedItem();
+        if (sel == null) {
+            return;
+        }
+        try {
+            service.desbloquear(sel.getId());
+            mostrarMensaje("Cuenta de " + sel.getUsername() + " desbloqueada");
+            Notificacion.ok("Cuenta de " + sel.getUsername() + " desbloqueada");
+        } catch (ServiceException e) {
+            mostrarMensaje(e.getMessage());
+        }
     }
 }

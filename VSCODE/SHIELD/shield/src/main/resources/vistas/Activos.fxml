@@ -13,7 +13,8 @@
     <HBox alignment="CENTER_LEFT" spacing="10">
         <Label text="Gestión de activos" styleClass="titulo-seccion"/>
         <Region HBox.hgrow="ALWAYS"/>
-        <TextField fx:id="txtBuscar" promptText="Buscar..." prefWidth="220"/>
+        <TextField fx:id="txtBuscar" promptText="Buscar..." prefWidth="220" minWidth="110"/>
+        <Button text="Exportar CSV" onAction="#onExportarCsv" styleClass="boton-secundario"/>
         <Button text="Nuevo activo" onAction="#onNuevo" styleClass="boton-principal"/>
     </HBox>
 

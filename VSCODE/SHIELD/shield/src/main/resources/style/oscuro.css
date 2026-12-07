@@ -1,0 +1,77 @@
+/* =====================================================================
+   SHIELD - Tema oscuro
+   Se carga encima de style.css: solo redefine la paleta y unos pocos detalles.
+   ===================================================================== */
+
+.root {
+    -fx-base: #1e293b;
+    -fx-background: #0b1220;
+    -fx-control-inner-background: #17233a;
+    -fx-control-inner-background-alt: #1b2942;
+    -fx-text-background-color: #e2e8f0;
+    -fx-accent: #3b82f6;
+    -fx-focus-color: #3b82f6;
+    -fx-faint-focus-color: rgba(59, 130, 246, 0.22);
+
+    -blanco: #17233a;
+    -g50: #1b2942;
+    -g100: #0b1220;
+    -g200: #26344d;
+    -g300: #3a4a66;
+    -g400: #64748b;
+    -g500: #94a3b8;
+    -g600: #b6c2d4;
+    -g700: #cbd5e1;
+    -g800: #e2e8f0;
+    -g900: #f1f5f9;
+    -acento-suave: #1e3a8a;
+}
+
+/* Filas de las tablas */
+.table-row-cell:filled:hover {
+    -fx-background-color: #1d2c47;
+}
+
+.table-row-cell:filled:selected,
+.table-row-cell:selected {
+    -fx-background-color: #1e3a8a;
+}
+
+.table-row-cell:selected .table-cell {
+    -fx-text-fill: white;
+}
+
+.table-row-cell.fila-fallido {
+    -fx-background-color: #3b1d24;
+}
+
+/* Listas desplegables */
+.combo-box .list-cell,
+.combo-box-popup .list-cell {
+    -fx-text-fill: #e2e8f0;
+}
+
+.combo-box-popup .list-view {
+    -fx-background-color: #17233a;
+    -fx-border-color: #26344d;
+}
+
+.combo-box-popup .list-cell:filled:hover,
+.combo-box-popup .list-cell:filled:selected {
+    -fx-background-color: #1e3a8a;
+    -fx-text-fill: white;
+}
+
+/* Etiquetas y tarjetas con un toque más sobrio */
+.ticket:hover {
+    -fx-background-color: #1d2c47;
+}
+
+.tooltip {
+    -fx-border-color: #3a4a66;
+    -fx-border-radius: 6;
+}
+
+.dialogo-shield .button-bar .button:hover {
+    -fx-background-color: #1d2c47;
+}

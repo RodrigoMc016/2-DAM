@@ -10,6 +10,9 @@ import com.shield.services.AsignacionService;
 import com.shield.services.RiesgoService;
 import com.shield.services.ServiceException;
 import com.shield.utils.Celdas;
+import com.shield.utils.ExportarCsv;
+import com.shield.utils.Notificacion;
+import com.shield.utils.Dialogos;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -18,7 +21,6 @@ import javafx.collections.transformation.SortedList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.geometry.Insets;
-import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.ChoiceDialog;
@@ -101,6 +103,10 @@ public class ActivosController {
         actualizarBotones(null);
 
         cargar();
+        String buscado = com.shield.utils.BusquedaGlobal.consumir();
+        if (buscado != null) {
+            txtBuscar.setText(buscado);
+        }
     }
 
     private void actualizarBotones(Activo a) {
@@ -258,12 +264,9 @@ public class ActivosController {
     }
 
     private boolean confirmarBaja(Activo a) {
-        Alert alerta = new Alert(Alert.AlertType.CONFIRMATION,
+        return Dialogos.confirmar("Confirmar baja", "¿Seguro que quieres dar de baja este activo?",
                 "Dar de baja " + a.getCodigo() + " es definitivo: no podrá modificarse ni volver a usarse.",
-                ButtonType.YES, ButtonType.NO);
-        alerta.setTitle("Confirmar baja");
-        alerta.setHeaderText("¿Seguro que quieres dar de baja este activo?");
-        return alerta.showAndWait().filter(r -> r == ButtonType.YES).isPresent();
+                "Dar de baja", true);
     }
 
     // ---------- Asignaciones ----------
@@ -293,23 +296,19 @@ public class ActivosController {
             return;
         }
 
-        Alert confirmar = new Alert(Alert.AlertType.CONFIRMATION,
+        boolean retirar = Dialogos.confirmar("Retirar activo", "¿Retirar el activo?",
                 "¿Retirar " + sel.getCodigo() + " a " + vacio(sel.getAsignadoA()) + "?",
-                ButtonType.YES, ButtonType.NO);
-        confirmar.setTitle("Retirar activo");
-        confirmar.setHeaderText(null);
-
-        confirmar.showAndWait().ifPresent(r -> {
-            if (r == ButtonType.YES) {
-                try {
-                    asignaciones.retirar(sel.getId());
-                    cargar();
-                    mostrarMensaje("Activo retirado: vuelve a estar disponible");
-                } catch (ServiceException e) {
-                    mostrarMensaje(e.getMessage());
-                }
+                "Retirar", false);
+        if (retirar) {
+            try {
+                asignaciones.retirar(sel.getId());
+                cargar();
+                mostrarMensaje("Activo retirado: vuelve a estar disponible");
+                Notificacion.ok("Activo retirado: vuelve a estar disponible");
+            } catch (ServiceException e) {
+                mostrarMensaje(e.getMessage());
             }
-        });
+        }
     }
 
     private void abrirDialogoAsignacion(String titulo, String textoOk, Activo activo,
@@ -405,6 +404,7 @@ public class ActivosController {
 
             Dialog<ButtonType> dialog = new Dialog<>();
             dialog.setTitle("Historial de " + sel.getCodigo());
+            Dialogos.preparar(dialog);
             dialog.getDialogPane().getButtonTypes().add(ButtonType.CLOSE);
             dialog.getDialogPane().setContent(lista);
             dialog.showAndWait();
@@ -434,6 +434,7 @@ public class ActivosController {
     private Dialog<ButtonType> crearDialogo(String titulo, String textoOk, GridPane grid, Label lblError) {
         Dialog<ButtonType> dialog = new Dialog<>();
         dialog.setTitle(titulo);
+        Dialogos.preparar(dialog);
         dialog.getDialogPane().getButtonTypes().addAll(ButtonType.OK, ButtonType.CANCEL);
         ((Button) dialog.getDialogPane().lookupButton(ButtonType.OK)).setText(textoOk);
         ((Button) dialog.getDialogPane().lookupButton(ButtonType.CANCEL)).setText("Cancelar");
@@ -450,5 +451,10 @@ public class ActivosController {
 
     private void mostrarMensaje(String mensaje) {
         lblMensaje.setText(mensaje);
+    }
+
+    @FXML
+    private void onExportarCsv() {
+        ExportarCsv.exportar(tabla, "activos");
     }
 }

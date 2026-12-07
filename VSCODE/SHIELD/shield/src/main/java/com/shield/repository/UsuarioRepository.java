@@ -89,6 +89,7 @@ public class UsuarioRepository {
             ps.setInt(2, id);
             ps.executeUpdate();
         }
+        quitarBloqueoSiExiste(id);
     }
 
     public void cambiarPassword(int id, String passwordHash) throws SQLException {
@@ -99,6 +100,7 @@ public class UsuarioRepository {
             ps.setInt(2, id);
             ps.executeUpdate();
         }
+        quitarBloqueoSiExiste(id);
     }
 
     public void incrementarIntentos(int id) throws SQLException {
@@ -107,6 +109,70 @@ public class UsuarioRepository {
 
     public void resetearIntentos(int id) throws SQLException {
         actualizarPorId("UPDATE usuarios SET intentos_fallidos = 0 WHERE id = ?", id);
+    }
+
+    // ---------- Bloqueo temporal y verificación en dos pasos (necesitan database/seguridad.sql) ----------
+
+    /** Segundos que le quedan a la cuenta bloqueada (0 si no está bloqueada o falta la columna). */
+    public int segundosDeBloqueo(int id) throws SQLException {
+        String sql = "SELECT COALESCE(GREATEST(TIMESTAMPDIFF(SECOND, NOW(), bloqueado_hasta), 0), 0) FROM usuarios WHERE id = ?";
+        try (Connection c = DBConnection.getConnection();
+             PreparedStatement ps = c.prepareStatement(sql)) {
+            ps.setInt(1, id);
+            try (ResultSet rs = ps.executeQuery()) {
+                return rs.next() ? rs.getInt(1) : 0;
+            }
+        }
+    }
+
+    public void bloquear(int id, int minutos) throws SQLException {
+        String sql = "UPDATE usuarios SET bloqueado_hasta = DATE_ADD(NOW(), INTERVAL ? MINUTE) WHERE id = ?";
+        try (Connection c = DBConnection.getConnection();
+             PreparedStatement ps = c.prepareStatement(sql)) {
+            ps.setInt(1, minutos);
+            ps.setInt(2, id);
+            ps.executeUpdate();
+        }
+    }
+
+    public void desbloquear(int id) throws SQLException {
+        actualizarPorId("UPDATE usuarios SET bloqueado_hasta = NULL, intentos_fallidos = 0 WHERE id = ?", id);
+    }
+
+    /** Clave del 2FA de la cuenta, o vacío si no lo tiene activado. */
+    public Optional<String> secretoTotp(int id) throws SQLException {
+        String sql = "SELECT totp_secreto FROM usuarios WHERE id = ?";
+        try (Connection c = DBConnection.getConnection();
+             PreparedStatement ps = c.prepareStatement(sql)) {
+            ps.setInt(1, id);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    String s = rs.getString(1);
+                    return s == null || s.isBlank() ? Optional.empty() : Optional.of(s);
+                }
+            }
+        }
+        return Optional.empty();
+    }
+
+    /** Guarda la clave del 2FA (null = desactivarlo). */
+    public void guardarSecretoTotp(int id, String secreto) throws SQLException {
+        String sql = "UPDATE usuarios SET totp_secreto = ? WHERE id = ?";
+        try (Connection c = DBConnection.getConnection();
+             PreparedStatement ps = c.prepareStatement(sql)) {
+            ps.setString(1, secreto);
+            ps.setInt(2, id);
+            ps.executeUpdate();
+        }
+    }
+
+    /** Al activar, desactivar o cambiar la contraseña de una cuenta también se levanta su bloqueo. */
+    private void quitarBloqueoSiExiste(int id) {
+        try {
+            actualizarPorId("UPDATE usuarios SET bloqueado_hasta = NULL WHERE id = ?", id);
+        } catch (SQLException e) {
+            // la columna solo existe si se ejecutó seguridad.sql; sin ella no hay bloqueo que quitar
+        }
     }
 
     private void actualizarPorId(String sql, int id) throws SQLException {

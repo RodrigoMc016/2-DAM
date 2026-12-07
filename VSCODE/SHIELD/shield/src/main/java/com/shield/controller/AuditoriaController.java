@@ -1,5 +1,6 @@
 package com.shield.controller;
 
+import com.shield.utils.ExportarCsv;
 import com.shield.model.CategoriaAuditoria;
 import com.shield.model.RegistroAuditoria;
 import com.shield.services.AuditoriaService;
@@ -214,5 +215,10 @@ public class AuditoriaController {
 
         String aviso = datos.size() >= service.limite() ? " (solo los últimos " + service.limite() + ")" : "";
         lblMensaje.setText("Mostrando " + filtrados.size() + " de " + datos.size() + " registros" + aviso);
+    }
+
+    @FXML
+    private void onExportarCsv() {
+        ExportarCsv.exportar(tabla, "auditoria");
     }
 }

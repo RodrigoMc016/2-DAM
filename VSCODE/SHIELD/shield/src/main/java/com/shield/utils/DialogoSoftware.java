@@ -127,6 +127,7 @@ public final class DialogoSoftware {
 
         Dialog<ButtonType> dialog = new Dialog<>();
         dialog.setTitle("Software de " + activo.getCodigo());
+        Dialogos.preparar(dialog);
         dialog.getDialogPane().getButtonTypes().add(ButtonType.CLOSE);
         dialog.getDialogPane().setContent(contenido);
         dialog.showAndWait();
@@ -162,6 +163,7 @@ public final class DialogoSoftware {
         alerta.setTitle("Vulnerabilidades de " + activo.getCodigo());
         alerta.setHeaderText("Resultado del análisis");
         alerta.getDialogPane().setContent(texto);
+        Dialogos.preparar(alerta);
         alerta.showAndWait();
     }
 }

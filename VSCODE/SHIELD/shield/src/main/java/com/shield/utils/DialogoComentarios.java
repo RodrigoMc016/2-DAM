@@ -43,7 +43,7 @@ public final class DialogoComentarios {
                 String quien = c.autorId() == yo ? "Tú" : c.autor();
                 String fecha = c.fecha() == null ? "" : c.fecha().format(FORMATO);
                 Label cabecera = new Label(quien + "  ·  " + fecha);
-                cabecera.setStyle("-fx-font-weight: bold; -fx-text-fill: #475569; -fx-font-size: 11px;");
+                cabecera.getStyleClass().add("comentario-cabecera");
                 Label texto = new Label(c.contenido());
                 texto.setWrapText(true);
                 texto.setMaxWidth(500);
@@ -88,6 +88,7 @@ public final class DialogoComentarios {
 
         Dialog<ButtonType> dialog = new Dialog<>();
         dialog.setTitle("Mensajes de la incidencia #" + inc.getId() + " · " + inc.getTitulo());
+        Dialogos.preparar(dialog);
         dialog.getDialogPane().getButtonTypes().add(ButtonType.CLOSE);
         dialog.getDialogPane().setContent(contenido);
         dialog.showAndWait();

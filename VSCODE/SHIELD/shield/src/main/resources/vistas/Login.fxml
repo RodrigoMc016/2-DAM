@@ -7,10 +7,10 @@
 <?import javafx.scene.shape.SVGPath?>
 
 <HBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="com.shield.controller.LoginController" styleClass="login-derecha">
+      fx:controller="com.shield.controller.LoginController" fx:id="raiz" styleClass="login-derecha">
 
     <!-- Panel de marca -->
-    <VBox styleClass="login-lateral" prefWidth="400" minWidth="360" alignment="CENTER_LEFT" spacing="22">
+    <VBox fx:id="panelMarca" styleClass="login-lateral" prefWidth="400" minWidth="340" maxWidth="580" alignment="CENTER_LEFT" spacing="22">
         <padding>
             <Insets top="48" right="44" bottom="48" left="48"/>
         </padding>
@@ -57,7 +57,15 @@
 
             <VBox spacing="6">
                 <Label text="Contraseña" style="-fx-font-weight: bold;"/>
-                <PasswordField fx:id="txtPassword" promptText="Tu contraseña"/>
+                <StackPane>
+                    <PasswordField fx:id="txtPassword" promptText="Tu contraseña"/>
+                    <TextField fx:id="txtPasswordVisible" promptText="Tu contraseña" visible="false" managed="false"/>
+                </StackPane>
+                <HBox alignment="CENTER_LEFT" spacing="10">
+                    <CheckBox fx:id="chkMostrar" text="Mostrar contraseña"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <CheckBox fx:id="chkRecordar" text="Recordar usuario"/>
+                </HBox>
             </VBox>
 
             <Label fx:id="lblError" styleClass="error" wrapText="true" visible="false" managed="false"/>

@@ -46,7 +46,8 @@
             </TableView>
         </VBox>
 
-        <VBox spacing="8" prefWidth="300" minWidth="300" styleClass="panel">
+        <VBox spacing="16" prefWidth="300" minWidth="300">
+        <VBox spacing="8" styleClass="panel">
             <padding>
                 <Insets top="16" right="18" bottom="16" left="18"/>
             </padding>
@@ -58,6 +59,16 @@
             <Label fx:id="lblMensaje" wrapText="true"/>
             <Button text="Guardar contraseña" onAction="#onCambiarPassword" maxWidth="Infinity"
                     styleClass="boton-principal"/>
+        </VBox>
+
+        <VBox spacing="8" styleClass="panel">
+            <padding>
+                <Insets top="16" right="18" bottom="16" left="18"/>
+            </padding>
+            <Label text="Verificación en dos pasos" styleClass="panel-titulo"/>
+            <Label fx:id="lblDosPasos" wrapText="true" styleClass="subtitulo"/>
+            <Button fx:id="btnDosPasos" onAction="#onDosPasos" maxWidth="Infinity" styleClass="boton-secundario"/>
+        </VBox>
         </VBox>
     </HBox>
 </VBox>

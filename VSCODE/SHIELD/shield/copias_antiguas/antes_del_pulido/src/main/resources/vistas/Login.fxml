@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.Group?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.SVGPath?>
+
+<HBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.shield.controller.LoginController" styleClass="login-derecha">
+
+    <!-- Panel de marca -->
+    <VBox styleClass="login-lateral" prefWidth="400" minWidth="360" alignment="CENTER_LEFT" spacing="22">
+        <padding>
+            <Insets top="48" right="44" bottom="48" left="48"/>
+        </padding>
+
+        <HBox spacing="14" alignment="CENTER_LEFT">
+            <Group>
+                <SVGPath styleClass="logo-icono" scaleX="1.8" scaleY="1.8"
+                         content="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/>
+            </Group>
+            <Label text="SHIELD" styleClass="login-marca"/>
+        </HBox>
+
+        <Label text="Gestión de activos y ciberseguridad para tu empresa"
+               styleClass="login-lema" wrapText="true"/>
+
+        <VBox spacing="12">
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <SVGPath styleClass="icono-check" content="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                <Label text="Inventario y asignación de equipos" styleClass="login-punto"/>
+            </HBox>
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <SVGPath styleClass="icono-check" content="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                <Label text="Incidencias técnicas y de seguridad" styleClass="login-punto"/>
+            </HBox>
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <SVGPath styleClass="icono-check" content="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                <Label text="Alertas, auditoría y chat del equipo" styleClass="login-punto"/>
+            </HBox>
+        </VBox>
+    </VBox>
+
+    <!-- Formulario -->
+    <StackPane HBox.hgrow="ALWAYS">
+        <VBox spacing="14" maxWidth="320" maxHeight="-Infinity">
+            <Label text="Bienvenido de nuevo" styleClass="titulo"/>
+            <Label text="Inicia sesión con tu cuenta de Shield" styleClass="subtitulo"/>
+
+            <Region prefHeight="8"/>
+
+            <VBox spacing="6">
+                <Label text="Usuario" style="-fx-font-weight: bold;"/>
+                <TextField fx:id="txtUsuario" promptText="Tu usuario"/>
+            </VBox>
+
+            <VBox spacing="6">
+                <Label text="Contraseña" style="-fx-font-weight: bold;"/>
+                <PasswordField fx:id="txtPassword" promptText="Tu contraseña"/>
+            </VBox>
+
+            <Label fx:id="lblError" styleClass="error" wrapText="true" visible="false" managed="false"/>
+
+            <Button fx:id="btnLogin" text="Iniciar sesión" maxWidth="Infinity"
+                    defaultButton="true" onAction="#onLogin" styleClass="boton-principal"/>
+        </VBox>
+    </StackPane>
+</HBox>

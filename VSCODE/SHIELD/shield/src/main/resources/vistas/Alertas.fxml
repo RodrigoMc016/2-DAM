@@ -15,6 +15,7 @@
         <Region HBox.hgrow="ALWAYS"/>
         <CheckBox fx:id="chkPendientes" text="Solo pendientes" selected="true"
                   onAction="#onFiltro"/>
+        <Button text="Exportar CSV" onAction="#onExportarCsv" styleClass="boton-secundario"/>
         <Button text="Evaluar reglas ahora" onAction="#onEvaluar" styleClass="boton-principal"/>
     </HBox>
 

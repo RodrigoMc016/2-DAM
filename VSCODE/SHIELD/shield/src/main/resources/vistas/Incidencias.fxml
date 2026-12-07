@@ -14,7 +14,8 @@
         <Label text="Incidencias" styleClass="titulo-seccion"/>
         <Region HBox.hgrow="ALWAYS"/>
         <CheckBox fx:id="chkAbiertas" text="Solo abiertas"/>
-        <TextField fx:id="txtBuscar" promptText="Buscar..." prefWidth="220"/>
+        <TextField fx:id="txtBuscar" promptText="Buscar..." prefWidth="220" minWidth="110"/>
+        <Button text="Exportar CSV" onAction="#onExportarCsv" styleClass="boton-secundario"/>
         <Button text="Nueva incidencia" onAction="#onNueva" styleClass="boton-principal"/>
     </HBox>
 
@@ -28,7 +29,8 @@
             <TableColumn fx:id="colCreador" text="Creada por" minWidth="90"/>
             <TableColumn fx:id="colTecnico" text="Técnico" minWidth="90"/>
             <TableColumn fx:id="colActivo" text="Equipo" minWidth="80"/>
-            <TableColumn fx:id="colFecha" text="Fecha" minWidth="120"/>
+            <TableColumn fx:id="colFecha" text="Fecha" minWidth="110"/>
+            <TableColumn fx:id="colSla" text="Plazo" minWidth="110"/>
         </columns>
         <columnResizePolicy>
             <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>

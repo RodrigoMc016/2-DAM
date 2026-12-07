@@ -1,6 +1,9 @@
 package com.shield.controller;
 
+import com.shield.services.Sla;
 import com.shield.utils.Celdas;
+import com.shield.utils.ExportarCsv;
+import com.shield.utils.Dialogos;
 import com.shield.model.Activo;
 import com.shield.model.EstadoIncidencia;
 import com.shield.model.Incidencia;
@@ -20,7 +23,6 @@ import javafx.collections.transformation.SortedList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.geometry.Insets;
-import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.CheckBox;
@@ -28,6 +30,7 @@ import javafx.scene.control.ChoiceDialog;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Dialog;
 import javafx.scene.control.Label;
+import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextArea;
@@ -66,6 +69,8 @@ public class IncidenciasController {
     private TableColumn<Incidencia, String> colActivo;
     @FXML
     private TableColumn<Incidencia, String> colFecha;
+    @FXML
+    private TableColumn<Incidencia, String> colSla;
     @FXML
     private TextField txtBuscar;
     @FXML
@@ -107,6 +112,26 @@ public class IncidenciasController {
         colTecnico.setCellValueFactory(d -> new SimpleStringProperty(vacio(d.getValue().getTecnico())));
         colActivo.setCellValueFactory(d -> new SimpleStringProperty(vacio(d.getValue().getActivoCodigo())));
         colFecha.setCellValueFactory(d -> new SimpleStringProperty(formatear(d.getValue().getFechaCreacion())));
+        // Plazo (SLA): rojo si ya venció, naranja si queda poco
+        colSla.setCellValueFactory(d -> new SimpleStringProperty(Sla.texto(d.getValue(), LocalDateTime.now())));
+        colSla.setCellFactory(columna -> new TableCell<Incidencia, String>() {
+            @Override
+            protected void updateItem(String texto, boolean vacia) {
+                super.updateItem(texto, vacia);
+                getStyleClass().removeAll("sla-vencida", "sla-pronto");
+                setText(vacia ? null : texto);
+                Incidencia fila = vacia || getTableRow() == null ? null : getTableRow().getItem();
+                if (fila != null) {
+                    LocalDateTime ahora = LocalDateTime.now();
+                    if (Sla.vencida(fila, ahora)) {
+                        getStyleClass().add("sla-vencida");
+                    } else if (Sla.pronto(fila, ahora)) {
+                        getStyleClass().add("sla-pronto");
+                    }
+                }
+            }
+        });
+        colSla.setComparator((a, b) -> a.compareTo(b));
 
         filtradas = new FilteredList<>(datos, i -> true);
         SortedList<Incidencia> ordenadas = new SortedList<>(filtradas);
@@ -114,6 +139,10 @@ public class IncidenciasController {
         tabla.setItems(ordenadas);
 
         txtBuscar.textProperty().addListener((obs, anterior, texto) -> aplicarFiltro());
+        String buscado = com.shield.utils.BusquedaGlobal.consumir();
+        if (buscado != null) {
+            txtBuscar.setText(buscado);
+        }
         chkAbiertas.selectedProperty().addListener((obs, anterior, marcado) -> aplicarFiltro());
 
         // Solo el personal técnico ve estas opciones
@@ -334,16 +363,10 @@ public class IncidenciasController {
         // Un técnico solo puede quedarse con la incidencia; el administrador elige a
         // quién
         if (actor.getRol() == Rol.TECNICO) {
-            Alert confirmar = new Alert(Alert.AlertType.CONFIRMATION,
-                    "¿Quieres encargarte de la incidencia #" + sel.getId() + "?",
-                    ButtonType.YES, ButtonType.NO);
-            confirmar.setTitle("Asignarme la incidencia");
-            confirmar.setHeaderText(null);
-            confirmar.showAndWait().ifPresent(r -> {
-                if (r == ButtonType.YES) {
-                    ejecutarAsignacion(sel.getId(), actor.getId());
-                }
-            });
+            if (Dialogos.confirmar("Asignarme la incidencia", "¿Quedarte con esta incidencia?",
+                    "¿Quieres encargarte de la incidencia #" + sel.getId() + "?", "Asignármela", false)) {
+                ejecutarAsignacion(sel.getId(), actor.getId());
+            }
             return;
         }
 
@@ -451,12 +474,8 @@ public class IncidenciasController {
     }
 
     private boolean confirmarCierre(Incidencia inc) {
-        Alert alerta = new Alert(Alert.AlertType.CONFIRMATION,
-                "Una incidencia cerrada ya no se puede modificar ni reabrir.",
-                ButtonType.YES, ButtonType.NO);
-        alerta.setTitle("Cerrar incidencia");
-        alerta.setHeaderText("¿Cerrar la incidencia #" + inc.getId() + "?");
-        return alerta.showAndWait().filter(r -> r == ButtonType.YES).isPresent();
+        return Dialogos.confirmar("Cerrar incidencia", "¿Cerrar la incidencia #" + inc.getId() + "?",
+                "Una incidencia cerrada ya no se puede modificar ni reabrir.", "Cerrar incidencia", true);
     }
 
     // ---------- Prioridad ----------
@@ -514,6 +533,7 @@ public class IncidenciasController {
     private Dialog<ButtonType> crearDialogo(String titulo, String textoOk, GridPane grid, Label lblError) {
         Dialog<ButtonType> dialog = new Dialog<>();
         dialog.setTitle(titulo);
+        Dialogos.preparar(dialog);
         dialog.getDialogPane().getButtonTypes().addAll(ButtonType.OK, ButtonType.CANCEL);
         ((Button) dialog.getDialogPane().lookupButton(ButtonType.OK)).setText(textoOk);
         ((Button) dialog.getDialogPane().lookupButton(ButtonType.CANCEL)).setText("Cancelar");
@@ -539,5 +559,10 @@ public class IncidenciasController {
 
     private void mostrarMensaje(String mensaje) {
         lblMensaje.setText(mensaje);
+    }
+
+    @FXML
+    private void onExportarCsv() {
+        ExportarCsv.exportar(tabla, "incidencias");
     }
 }

@@ -96,6 +96,18 @@ public class UsuarioService {
         }
     }
 
+    /** Levanta el bloqueo temporal de una cuenta (el administrador no espera a que caduque). */
+    public void desbloquear(int id) throws ServiceException {
+        Usuario actor = exigirAdmin();
+        try {
+            repo.desbloquear(id);
+            auditoria.registrar(actor.getId(), actor.getUsername(), "UNLOCK_USER", "id=" + id);
+        } catch (SQLException e) {
+            e.printStackTrace();
+            throw new ServiceException("No se pudo desbloquear (¿falta ejecutar database/seguridad.sql?)");
+        }
+    }
+
     public void restablecerPassword(int id, String nuevaPassword) throws ServiceException {
         Usuario actor = exigirAdmin();
         validarPassword(nuevaPassword);
